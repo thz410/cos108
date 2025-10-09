@@ -1,3 +1,35 @@
+<?php
+include "DBconnection.php";
+
+if (isset($_POST['register'])){
+  //accept user data
+  $id = $_POST["studentID"];
+  $fname = $_POST["firstname"];
+  $lname = $_POST["lastname"];
+  $email = $_POST["email"];
+  $phone = $_POST["phone"];
+  $club = $_POST["club"];
+
+  //db connection => Done
+
+  //insert query
+  $sql = "INSERT INTO students(student_id,fname,lname,email,phone,club) VALUES ($id,'$fname','$lname','$email','$phone','$club')";
+
+  //execute
+   if (mysqli_query($connect, $sql)) {
+        echo "<script>
+                alert('You have registered successfully!');
+                window.location.href='index.php';
+              </script>";
+        exit;
+    } else {
+        echo "<script>
+                alert('Registration failed: " . mysqli_error($connect) . "');
+                window.history.back();
+              </script>";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -30,7 +62,7 @@
         <div
           class="hidden md:flex flex-1 justify-end items-center gap-2 pr-2 font-medium text-slate-600 lg:gap-4 lg:text-xl *:hover:text-blue-700"
         >
-          <a href="home.html">Home</a>
+          <a href="index.php">Home</a>
           <a href="#">About</a>
           <a href="#">Clubs & Activities</a>
           <a href="#">Contact</a>
@@ -63,7 +95,7 @@
           </div>
 
           <div class="px-6">
-            <form action="" class="space-y-6">
+            <form action="<?php echo $_SERVER['PHP_SELF']; ?>" name="clubRegister" onsubmit="return validate()" method="POST" class="space-y-6">
               <h3
                 class="text-secondary text-lg font-semibold border-b border-slate-200 pb-2"
               >
@@ -80,31 +112,34 @@
                   class="focus-visible:outline-0 border border-slate-300 px-3
                   py-2 w-full rounded-md text-start mt-2 text-sm
                   focus-visible:ring-2 focus-visible:ring-slate-300
-                  focus-visible:ring-offset-2 focus-visible:border-black"">
+                  focus-visible:ring-offset-2 focus-visible:border-black" required>
+                  
                 </div>
 
                 <div class="md:flex md:flex-col md:flex-1">
                   <label for="lname" class="text-secondary text-sm font-medium"
                     >Last Name *</label
                   >
-                  <input type="text" name="lastname" id="lname"
+                  <input type="text" name="lastname" id="lname" required
                   class="focus-visible:outline-0 border border-slate-300 px-3
                   py-2 w-full rounded-md text-start mt-2 text-sm
                   focus-visible:ring-2 focus-visible:ring-slate-300
-                  focus-visible:ring-offset-2 focus-visible:border-black"">
+                  focus-visible:ring-offset-2 focus-visible:border-black">
                 </div>
               </div>
               <!-- First & Last Name End  -->
 
               <div>
+                 
                 <label for="email" class="text-secondary text-sm font-medium"
                   >Email Address *</label
                 >
-                <input type="text" name="email" id="email"
+                 <span id="emailError" class="text-red-500 text-sm"></span>
+                <input type="email" name="email" id="email" required
                 class="focus-visible:outline-0 border border-slate-300 px-3 py-2
                 w-full rounded-md text-start mt-2 text-sm focus-visible:ring-2
                 focus-visible:ring-slate-300 focus-visible:ring-offset-2
-                focus-visible:border-black"">
+                focus-visible:border-black">
               </div>
 
               <!-- Student ID & Phone Number Start  -->
@@ -119,17 +154,19 @@
                   class="focus-visible:outline-0 border border-slate-300 px-3
                   py-2 w-full rounded-md text-start mt-2 text-sm
                   focus-visible:ring-2 focus-visible:ring-slate-300
-                  focus-visible:ring-offset-2 focus-visible:border-black"">
+                  focus-visible:ring-offset-2 focus-visible:border-black" required>
                 </div>
                 <div class="md:flex md:flex-col md:flex-1">
+                  
                   <label for="phone" class="text-secondary text-sm font-medium"
                     >Phone Number *</label
                   >
+                   <span id="phoneError" class="text-red-500 text-sm"></span>
                   <input type="number" name="phone" id="phone"
                   class="focus-visible:outline-0 border border-slate-300 px-3
                   py-2 w-full rounded-md text-start mt-2 text-sm
                   focus-visible:ring-2 focus-visible:ring-slate-300
-                  focus-visible:ring-offset-2 focus-visible:border-black"">
+                  focus-visible:ring-offset-2 focus-visible:border-black" required>
                 </div>
               </div>
               <!-- Student ID & Phone Number End  -->
@@ -145,12 +182,12 @@
                   <label
                     for="academicYear"
                     class="text-secondary text-sm font-medium"
-                    >Academic Year *</label
+                    >Academic Year</label
                   >
                   <select
                     name="academicYear"
                     id="academicYear"
-                    class="focus-visible:outline-0 border border-slate-300 px-3 py-2 w-full rounded-md text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black"
+                    class="focus-visible:outline-0 border border-slate-300 px-3 py-2 w-full rounded-md text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black" required
                   >
                     <option value="">Select your year</option>
                     <option value="foundation">Foundation</option>
@@ -162,14 +199,14 @@
                   <label
                     for="programStudy"
                     class="text-secondary text-sm font-medium"
-                    >Program of Study *</label
+                    >Program of Study</label
                   >
                   <input type="text" name="studyProgram" id="programStudy"
                   placeholder="e.g., Computer Science, Business Administration"
                   class="placeholder:text-slate-500 focus-visible:outline-0
                   border border-slate-300 px-3 py-2 w-full rounded-md text-start
                   mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300
-                  focus-visible:ring-offset-2 focus-visible:border-black"">
+                  focus-visible:ring-offset-2 focus-visible:border-black" required>
                 </div>
               </div>
 
@@ -185,18 +222,18 @@
               <select
                 name="club"
                 id="club"
-                class="focus-visible:outline-0 border border-slate-300 px-3 py-2 w-full rounded-md text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black"
+                class="focus-visible:outline-0 border border-slate-300 px-3 py-2 w-full rounded-md text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black" required
               >
                 <option value="">Choose a club to join</option>
-                <option value="music">Music Society</option>
-                <option value="tennis">Tennis Club</option>
-                <option value="football">Football Club</option>
-                <option value="debate">Debate Society</option>
-                <option value="photography">Photography Club</option>
-                <option value="art">Art Society</option>
-                <option value="computer">Computer Science Society</option>
-                <option value="student">International Student Society</option>
-                <option value="volunteer">Volunteer Society</option>
+                <option value="Music Society">Music Society</option>
+                <option value="Tennis Club">Tennis Club</option>
+                <option value="Football Club">Football Club</option>
+                <option value="Debate Society">Debate Society</option>
+                <option value="Photography Club">Photography Club</option>
+                <option value="Art Society">Art Society</option>
+                <option value="Computer Science Society">Computer Science Society</option>
+                <option value="International Student Society">International Student Society</option>
+                <option value="Volunteer Society">Volunteer Society</option>
               </select>
 
               <label for="experience" class="text-secondary text-sm font-medium"
@@ -212,7 +249,7 @@
               ></textarea>
 
               <label for="why" class="text-secondary text-sm font-medium"
-                >Why do you want to join this club? *</label
+                >Why do you want to join this club?</label
               >
               <textarea
                 name="whyjoin"
@@ -235,7 +272,7 @@
               </div>
 
               <button
-                class="py-1.5 px-4 text-lg font-semibold bg-primary hover:bg-blue-800 mt-6 mb-6 rounded-md w-full text-white"
+                type="submit" name="register" class="py-1.5 px-4 text-lg font-semibold bg-primary hover:bg-blue-800 mt-6 mb-6 rounded-md w-full text-white"
               >
                 Register for Club
               </button>
@@ -252,5 +289,43 @@
       </section>
       <!-- Section End  -->
     </main>
+   
   </body>
+<script type="text/javascript">
+function validate() {
+  let valid = true;
+  let firstErrorElement = null;
+
+  // clear old errors
+  document.getElementById("emailError").innerText = "";
+  document.getElementById("phoneError").innerText = "";
+
+  let emailFormat = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z]{2,3}$/;
+  let email = document.forms["clubRegister"]["email"].value.trim();
+  let phone = document.forms["clubRegister"]["phone"].value.trim();
+
+  // email check
+  if (!emailFormat.test(email)) {
+    document.getElementById("emailError").innerText = "Invalid email address.";
+    if (!firstErrorElement) firstErrorElement = document.getElementById("email");
+    valid = false;
+  }
+
+  // phone check
+  if (phone === "" || isNaN(phone)) {
+    document.getElementById("phoneError").innerText = "Phone number must be numeric.";
+    if (!firstErrorElement) firstErrorElement = document.getElementById("phone");
+    valid = false;
+  }
+
+  // scroll to first error
+  if (!valid && firstErrorElement) {
+    firstErrorElement.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstErrorElement.focus();
+  }
+
+  return valid;
+}
+</script>
+
 </html>

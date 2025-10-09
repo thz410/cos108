@@ -34,7 +34,7 @@
           <a href="#about">About</a>
           <a href="#club">Clubs & Activities</a>
           <a href="#contact">Contact</a>
-          <a href="login.html">Admin</a>
+          <a href="login.php">Admin</a>
         </div>
       </nav>
       <!-- Navigation End  -->
@@ -208,7 +208,7 @@
             </p>
           </div>
         </div>
-        <a href="clubs-register.html" class="py-3 px-8 bg-emerald-600 rounded-md text-white">
+        <a href="club.html" class="py-3 px-8 bg-emerald-600 rounded-md text-white">
           View All Clubs & Register
         </a>
       </section>

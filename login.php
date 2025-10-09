@@ -1,3 +1,28 @@
+<?php
+session_start();
+include "DBconnection.php";
+
+if(isset($_SESSION['uname'])){
+
+    header("Location: dashboard.php");
+}
+
+if (isset($_POST['login'])) {
+    $uname = htmlspecialchars($_POST['username']);
+    $pwd   = htmlspecialchars($_POST['password']);
+
+    $sql    = "SELECT * FROM admins WHERE username='$uname' AND password='$pwd'";
+    $result = mysqli_query($connect, $sql);
+
+    if (mysqli_num_rows($result) > 0) {
+        $_SESSION['uname'] = $uname;
+        header("Location: dashboard.php");
+        exit;
+    } else {
+        $error = "Invalid Username or Password";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -47,7 +72,10 @@
           <!-- First Part End  -->
 
           <!-- Second Part Start  -->
-          <form action="">
+          <form action="<?php echo $_SERVER['PHP_SELF']; ?>"  method="POST">
+               <?php if (!empty($error)) : ?>
+                <p style="color:red; font-weight:bold;font-size:13px;"><?php echo $error; ?></p>
+                <?php endif; ?>
             <!-- Username  -->
             <label for="username" class="text-sm font-medium text-slate-700"
               >Username</label
@@ -58,6 +86,7 @@
               id="username"
               placeholder="Enter your username"
               class="placeholder:text-slate-600 focus-visible:outline-0 border border-slate-300 px-3 py-1.5 w-full rounded-xl text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black"
+              required
             />
 
             <!-- Password  -->
@@ -72,6 +101,7 @@
               id="password"
               placeholder="Enter your password"
               class="placeholder:text-slate-600 focus-visible:outline-0 border border-slate-300 px-3 py-1.5 w-full rounded-xl text-start mt-2 text-sm focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 focus-visible:border-black"
+              required
             />
 
             <div class="mt-6 flex justify-between items-center">
@@ -89,7 +119,7 @@
             </div>
 
             <button
-              class="py-1.5 px-4 text-lg font-semibold bg-primary mt-6 mb-6 rounded-md w-full text-white"
+              type="submit" name="login" class="py-1.5 px-4 text-lg font-semibold bg-primary mt-6 mb-6 rounded-md w-full text-white"
             >
               Sign in
             </button>
@@ -125,4 +155,8 @@
       </div>
     </section>
   </body>
+  <script type="text/javascript">
+
+
+  </script>
 </html>

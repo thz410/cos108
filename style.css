@@ -15,4 +15,7 @@
   p {
     color: var(--color-secondary);
   }
+  * {
+    scroll-behavior: smooth;
+  }
 }

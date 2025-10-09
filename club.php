@@ -30,7 +30,7 @@
         <div
           class="hidden md:flex flex-1 justify-end items-center gap-2 pr-2 font-medium text-slate-600 lg:gap-4 lg:text-xl *:hover:text-blue-700 *:cursor-pointer"
         >
-          <a href="home.html">Home</a>
+          <a href="index.php">Home</a>
           <a href="#">About</a>
           <a href="#">Clubs & Activities</a>
           <a href="#">Contact</a>
@@ -168,7 +168,7 @@
                 85 Members
               </p>
             </div>
-            <h1 class="text-xl font-semibold mt-1.5">Music Society</h1>
+            <h1 class="text-xl font-semibold mt-1.5">Football Club</h1>
             <span
               class="mt-1.5 p-2.5 text-secondary font-semibold text-xs px-2.5 py-0.5 border border-slate-300 rounded-4xl"
             >
